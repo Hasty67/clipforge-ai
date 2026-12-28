@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b10"><meta name="description" content="Turn long videos into scroll-stopping short clips with ClipForge AI.">
+  <title>ClipForge AI — Make every second count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>clipforge<span class="brand-ai">.ai</span></span></a>
+    <div class="workspace-label">WORKSPACE</div><div class="workspace"><span class="workspace-dot"></span> My workspace <span class="chevron">⌄</span></div>
+    <nav><a class="nav-item active" href="#studio"><span>◫</span> Studio</a><a class="nav-item" href="#projects"><span>▤</span> My projects</a><a class="nav-item" href="#how"><span>✧</span> How it works</a></nav>
+    <div class="sidebar-bottom"><div class="plan-card"><div class="plan-icon">✦</div><strong>Creator plan</strong><p>Your clips are processed on your device in this early preview.</p><div class="plan-meter"><i></i></div><small>Local processing · No subscription</small></div><div class="profile"><div class="avatar">S</div><div><strong>Sam's workspace</strong><small>Free preview</small></div><span class="more">•••</span></div></div>
+  </aside>
+  <main class="main" id="studio">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Studio</b></div><div class="top-actions"><span class="status-pill"><i></i> SYSTEM READY</span><button class="help-btn" id="helpBtn">Help ↗</button></div></header>
+    <section class="welcome"><div><div class="eyebrow"><span></span> YOUR VIDEO, REIMAGINED</div><h1>Make every second<br><em>count.</em></h1><p>Turn long videos into short-form content made for the feed.</p></div><div class="welcome-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-play">▶</div><span class="art-tag tag-top">9:16</span><span class="art-tag tag-bottom">✦ CLIP IT</span></div></section>
+    <section class="studio-grid">
+      <div class="panel upload-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Start with a video</h2><p>Upload a video from your device to get started.</p></div><span class="optional">MP4 · WEBM · MOV</span></div>
+        <label class="dropzone" id="dropzone" for="videoInput"><input id="videoInput" type="file" accept="video/*" hidden><div class="upload-icon">↑</div><strong>Drop your video here</strong><span>or <u>browse files</u></span><small>For best results, use a video under 500 MB</small></label>
+        <div class="file-info hidden" id="fileInfo"><div class="file-icon">▶</div><div class="file-meta"><strong id="fileName">video.mp4</strong><small id="fileMeta">Ready to edit</small></div><button id="removeVideo" class="icon-btn" aria-label="Remove video">×</button></div>
+      </div>
+      <div class="panel settings-panel"><div class="panel-heading"><div><span class="step">02</span><h2>Shape your clips</h2><p>Choose a format and clip length.</p></div></div>
+        <label class="field-label">OUTPUT FORMAT</label><div class="format-options"><button class="format-option selected" data-format="9:16"><span class="phone-preview"></span><b>Portrait</b><small>9:16 · TikTok, Reels</small></button><button class="format-option" data-format="1:1"><span class="square-preview"></span><b>Square</b><small>1:1 · Instagram</small></button><button class="format-option" data-format="16:9"><span class="wide-preview"></span><b>Landscape</b><small>16:9 · YouTube</small></button></div>
+        <label class="field-label length-label" for="clipLength">CLIP LENGTH <strong id="lengthValue">30 seconds</strong></label><input type="range" min="10" max="90" step="5" value="30" id="clipLength">
+        <label class="field-label caption-label">CAPTIONS</label><label class="toggle-row"><span><b>Burn in a caption</b><small>Add your own text overlay to the exported clip.</small></span><input type="checkbox" id="captionToggle"><i class="toggle"></i></label><input class="caption-input hidden" id="captionText" maxlength="120" placeholder="Type a short caption for your video…">
+      </div>
+    </section>
+    <section class="panel editor-panel hidden" id="editorPanel"><div class="panel-heading editor-heading"><div><span class="step">03</span><h2>Find your moment</h2><p>Choose the section you want to turn into a short.</p></div><span class="duration-badge" id="durationBadge">00:00 / 00:00</span></div>
+      <div class="editor-layout"><div class="video-wrap"><video id="sourceVideo" playsinline></video><div class="video-empty hidden" id="videoEmpty">Your video preview</div></div><div class="clip-controls"><div class="time-row"><label>START TIME <input type="number" id="startTime" min="0" step=".1" value="0"></label><label>END TIME <input type="number" id="endTime" min="0" step=".1" value="0"></label></div><div class="timeline"><div class="timeline-track"><div class="timeline-selection" id="timelineSelection"></div></div><input type="range" id="startRange" min="0" max="1" step=".1" value="0" aria-label="Clip start"><input type="range" id="endRange" min="0" max="1" step=".1" value="30" aria-label="Clip end"></div><div class="range-note"><span>Drag the handles or enter exact times.</span><b id="selectedDuration">30s selected</b></div><div class="editor-buttons"><button class="secondary-btn" id="previewBtn">▶ Preview selection</button><button class="primary-btn" id="exportBtn">Export clip <span>↗</span></button></div><div class="progress-wrap hidden" id="progressWrap"><div class="progress-copy"><span id="progressLabel">Preparing your clip…</span><b id="progressPercent">0%</b></div><div class="progress-track"><i id="progressBar"></i></div></div><a class="download-link hidden" id="downloadLink" download="clipforge-clip.webm">↓ Download your clip</a></div></div>
+      <p class="privacy-note">♢ Your video stays in this browser. Export happens locally on your device.</p>
+    </section>
+    <section class="bottom-note" id="how"><span class="sparkle">✦</span><div><b>A first look at ClipForge</b><p>This early build lets you trim, format and export clips locally. AI-powered transcription and automatic highlight selection are on the roadmap.</p></div><span class="version">EARLY ACCESS · 0.1.0</span></section>
+    <footer>© 2026 CLIPFORGE AI <span>BUILT FOR THE NEXT BIG MOMENT.</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
