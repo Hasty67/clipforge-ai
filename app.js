@@ -93,7 +93,7 @@ $('transcribeBtn').onclick=async()=>{
     video.pause();video.currentTime=0;
     await new Promise((resolve,reject)=>{const done=()=>{video.removeEventListener('seeked',done);resolve()};video.addEventListener('seeked',done,{once:true});setTimeout(()=>reject(new Error('Could not seek to the start of the video.')),8000)});
     recorder.start(1000);
-    status.textContent='Capturing the video's audio in real time. Keep this tab open…';
+    status.textContent="Capturing the video audio in real time. Keep this tab open…";
     video.onended=()=>{if(recorder.state!=='inactive')recorder.stop()};
     await video.play();
     await stopped;video.onended=null;video.pause();
