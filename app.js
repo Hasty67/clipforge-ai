@@ -93,15 +93,25 @@ $('transcribeBtn').onclick=async()=>{
     video.pause();video.currentTime=0;
     await new Promise((resolve,reject)=>{const done=()=>{video.removeEventListener('seeked',done);resolve()};video.addEventListener('seeked',done,{once:true});setTimeout(()=>reject(new Error('Could not seek to the start of the video.')),8000)});
     recorder.start(1000);
-    status.textContent="Capturing the video audio in real time. Keep this tab open…";
+    const originalPlaybackRate=video.playbackRate;
+    status.textContent="Capturing audio at 4× speed to reduce waiting time…";
     video.onended=()=>{if(recorder.state!=='inactive')recorder.stop()};
+    video.playbackRate=4;
+    video.preservesPitch=true;
     await video.play();
-    await stopped;video.onended=null;video.pause();
+    await stopped;video.onended=null;video.pause();video.playbackRate=originalPlaybackRate;
     const audioBlob=new Blob(parts,{type:recorder.mimeType||'audio/webm'});
     if(!audioBlob.size)throw new Error('No audio was captured. Make sure the video has sound.');
     status.textContent='Loading the free speech model (first use downloads it)…';
     if(!transcriptModel){
-      const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+      let transformers;
+      try {
+        transformers = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+      } catch (cdnError) {
+        console.warn('jsDelivr failed; trying esm.sh for Transformers.js', cdnError);
+        transformers = await import('https://esm.sh/@huggingface/transformers@3.7.2');
+      }
+      const {pipeline,env}=transformers;
       env.useBrowserCache=true;env.allowLocalModels=false;
       transcriptModel=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q8',progress_callback:p=>{
         if(p&&p.status==='progress'&&p.total)status.textContent='Downloading speech model: '+Math.round(p.progress||0)+'%';
@@ -132,5 +142,5 @@ $('transcribeBtn').onclick=async()=>{
     status.textContent='Done. Captions are synchronised to speech and highlight suggestions are ready. Scores are heuristic, not guaranteed virality.';
     showToast('Transcript ready — '+highlights.length+' highlight suggestions found.');
   }catch(err){console.error(err);status.textContent=err.message||'Transcription failed. Try a shorter video with clear audio.';showToast('Could not transcribe this video.');}
-  finally{video.pause();btn.disabled=false;}
+  finally{video.pause();video.playbackRate=1;video.onended=null;btn.disabled=false;}
 };
