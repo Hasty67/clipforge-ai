@@ -40,7 +40,7 @@ function captionAt(time){
   if(!active.length)return null;
   const first=active[0];
   const group=transcriptWords.filter(w=>w.start>=first.start&&w.start<first.start+2.4).slice(0,7);
-  return group.map(w=>w.text).join(' ').replace(/\\s+([,.!?])/g,'$1');
+  return group.map(w=>w.text).join(' ').replace(/\s+([,.!?])/g,'$1');
 }
 function drawTimedCaptions(ctx,w,h){
   if(!$('captionToggle').checked||!transcriptWords.length)return;
@@ -48,7 +48,7 @@ function drawTimedCaptions(ctx,w,h){
   if(!text)return;
   const size=Math.max(22,Math.round(w*.047));
   ctx.save();ctx.font='800 '+size+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-  const words=text.split(/\\s+/),lines=[];let line='';
+  const words=text.split(/\s+/),lines=[];let line='';
   for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>w*.82&&line){lines.push(line);line=word}else line=test}
   if(line)lines.push(line);
   const lineH=size*1.22,base=h*.79,maxW=Math.max(...lines.map(x=>ctx.measureText(x).width));
@@ -61,11 +61,11 @@ drawFrame=function(ctx,w,h){drawFrameWithoutTimedCaptions(ctx,w,h);drawTimedCapt
 function rankTranscriptHighlights(words,totalSeconds){
   const length=Math.min(Number($('clipLength').value)||30,totalSeconds);
   const step=Math.max(5,length*.45),candidates=[];
-  const hooks=/\\b(but|however|secret|never|why|how|what|imagine|mistake|truth|shocking|because|wait|actually|finally|worst|best|love|hate|crazy|insane|money|free|first|problem|reason|learned|realized|surprise|story)\\b/i;
+  const hooks=/\b(but|however|secret|never|why|how|what|imagine|mistake|truth|shocking|because|wait|actually|finally|worst|best|love|hate|crazy|insane|money|free|first|problem|reason|learned|realized|surprise|story)\b/i;
   for(let start=0;start+Math.min(length,totalSeconds)<=totalSeconds+.01;start+=step){
     const end=Math.min(totalSeconds,start+length),inside=words.filter(x=>x.start>=start&&x.start<end);
     if(inside.length<5)continue;
-    const text=inside.map(x=>x.text).join(' '),hookCount=(text.match(/\\b(but|however|secret|never|why|how|what|imagine|mistake|truth|shocking|because|wait|actually|finally|worst|best|love|hate|crazy|insane|money|free|first|problem|reason|learned|realized|surprise|story)\\b/gi)||[]).length;
+    const text=inside.map(x=>x.text).join(' '),hookCount=(text.match(/\b(but|however|secret|never|why|how|what|imagine|mistake|truth|shocking|because|wait|actually|finally|worst|best|love|hate|crazy|insane|money|free|first|problem|reason|learned|realized|surprise|story)\b/gi)||[]).length;
     const questions=(text.match(/[?!]/g)||[]).length,wordsPerSec=inside.length/Math.max(1,end-start);
     const density=Math.min(1,wordsPerSec/2.5),hook=Math.min(1,hookCount/5),energy=Math.min(1,questions/3);
     const score=Math.round((hook*.48+density*.32+energy*.20)*100);
