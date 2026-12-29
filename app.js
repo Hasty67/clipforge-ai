@@ -103,7 +103,7 @@ $('transcribeBtn').onclick=async()=>{
     if(!transcriptModel){
       const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
       env.useBrowserCache=true;env.allowLocalModels=false;
-      transcriptModel=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8',progress_callback:p=>{
+      transcriptModel=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q8',progress_callback:p=>{
         if(p&&p.status==='progress'&&p.total)status.textContent='Downloading speech model: '+Math.round(p.progress||0)+'%';
         else if(p&&p.status==='downloading')status.textContent='Downloading speech model…';
       }});
