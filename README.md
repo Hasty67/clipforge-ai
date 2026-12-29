@@ -1,29 +1,33 @@
 # ClipForge AI
 
-Standalone browser-first video clipping studio, independent from PULSE AI.
+Browser-first video clipping studio. The owner can use the local workflow without a subscription or paid API key.
 
 ## Run
-Open `index.html` in a recent Chrome browser, or deploy this static repository to Cloudflare Pages or GitHub Pages. No API key or paid service is required for this first build.
+Open `index.html` in a recent Chrome browser, or deploy this static repository to a static host. No backend or paid service is required for the local workflow.
 
-## Version 0.1.0
+## Version 0.2.0
 - Upload a local video (UI limit: 500 MB)
+- Load a direct MP4/WebM/MOV file URL where the host permits cross-origin playback and canvas access
 - Select portrait 9:16, square 1:1, or landscape 16:9
+- Scan video frames locally for visual activity and suggest up to 10 candidate moments
+- Select a suggestion to set the clip range, then preview and export it
 - Set exact clip start/end times or adjust timeline handles
-- Preview the selected section
 - Add an optional text caption overlay
-- Export a WebM clip locally using Canvas and MediaRecorder
-- Responsive creator dashboard
+- Export WebM locally using Canvas and MediaRecorder
+- No owner subscription, paid API key, or server processing required for this workflow
 
-## Current limitations
-This is the editing foundation, not yet an AI highlight generator. It does not currently transcribe speech, understand video context, auto-select compelling moments, or create word-synced animated subtitles. Browser memory and codec support affect export reliability; start with short segments. Output is WebM.
+## Important limitations
+- The automatic suggestions are **visual-activity heuristics**, not semantic AI. They do not understand speech, jokes, story context, or whether a moment is genuinely interesting.
+- YouTube and Twitch page URLs are not direct video files and cannot be downloaded/processed by this build. Use media you own or are authorized to process, and upload a permitted local copy.
+- Direct remote file URLs may fail if the source host blocks CORS or range requests.
+- Browser memory, codec support, and video length affect export reliability. Start with shorter videos. Output is WebM.
+- No speech transcription, word-synced captions, face tracking, cloud rendering, accounts, or multi-clip batch export yet.
 
-## Roadmap
-1. Speech transcription and sentence-level timestamps.
-2. Context-aware highlight candidates and transparent clip scoring.
-3. Editable automatic clip suggestions.
-4. Word-synced animated captions and speaker-aware styling.
-5. Face-aware reframing and safe-area controls.
-6. Accounts, projects, usage limits, and secure cloud processing.
-7. Queued server rendering, storage lifecycle, abuse prevention, and payments.
+## Next build priorities
+1. More reliable scene/activity analysis and editable candidate ranking.
+2. Speech transcription with word/sentence timestamps using an optional free/local engine.
+3. Batch export of selected clips.
+4. Animated captions and face-aware reframing.
+5. Authorized source integrations and queued rendering.
 
 Never expose provider API keys in frontend code. Free tiers have quotas and cannot support unlimited commercial processing.
